@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuizFolclore — Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --amarelo: #f5c842;
+        --creme: #fdf6e3;
+        --texto: #0f172a;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Nunito, sans-serif;
+        background: linear-gradient(
+          180deg,
+          #1f6a3a 0%,
+          #2d7a45 40%,
+          #5aa65f 100%
+        );
+        min-height: 100vh;
+        color: var(--texto);
+        overflow-x: hidden;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 18px;
+      }
+      .hero {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 8px 0 18px;
+        flex-wrap: wrap;
+      }
+      .hero h1 {
+        font-family: "Bubblegum Sans", cursive;
+        color: #d97706;
+        font-size: clamp(2rem, 4vw, 3rem);
+      }
+      .hero p {
+        font-weight: 700;
+        color: #111827;
+        opacity: 0.9;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        padding: 18px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+      }
+      label {
+        font-weight: 800;
+        display: block;
+        margin: 8px 0 6px;
+        color: #111827;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 14px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.82);
+        color: #0f172a;
+        font: inherit;
+        outline: none;
+      }
+      textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+      button {
+        padding: 12px 16px;
+        border: none;
+        border-radius: 999px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .btn {
+        background: var(--amarelo);
+        color: #1a5c30;
+      }
+      .btn2 {
+        background: #5bbf6a;
+        color: #fff;
+      }
+      .btn3 {
+        background: #e74c3c;
+        color: #fff;
+      }
+      .list {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .item {
+        background: rgba(0, 0, 0, 0.12);
+        border-radius: 16px;
+        padding: 14px;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .small {
+        font-size: 0.92rem;
+        opacity: 0.9;
+      }
+      .login {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(8px);
+        z-index: 99;
+      }
+      .login-box {
+        width: min(92vw, 420px);
+        background: rgba(255, 255, 255, 0.24);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+        text-align: center;
+      }
+      .login-box h2 {
+        font-family: "Bubblegum Sans", cursive;
+        color: #d97706;
+        font-size: 1.8rem;
+        margin: 6px 0 8px;
+      }
+      .login-box p {
+        margin-bottom: 12px;
+      }
+      .top-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="login" class="login">
+      <div class="login-box">
+        <div style="font-size: 2rem">🛡️</div>
+        <h2>Entrada do Admin</h2>
+        <p>Digite a senha para abrir o painel.</p>
+        <input id="admin-pass" type="password" placeholder="Senha do admin" />
+        <div class="row" style="margin-top: 12px">
+          <button class="btn" style="flex: 1" onclick="enterAdmin()">
+            Entrar
+          </button>
+          <button class="btn3" style="flex: 1" onclick="location.href = '/'">
+            ↩ Voltar ao Professor
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="app" style="display: none">
+      <div class="wrap">
+        <div class="hero">
+          <div style="font-size: 2.2rem">🌿</div>
+          <div>
+            <h1>Admin de Perguntas</h1>
+            <p>Crie, edite e exclua perguntas do quiz</p>
+          </div>
+          <div style="margin-left: auto">
+            <button class="btn3" onclick="location.href = '/'">
+              ↩ Voltar ao Professor
+            </button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="grid">
+            <div>
+              <label>Tema</label
+              ><select id="tema">
+                <option value="espirito-santo">Lendas do ES</option>
+                <option value="brasil">Folclore Brasil</option>
+                <option value="personagens">Personagens</option>
+                <option value="curiosidades">Curiosidades</option>
+              </select>
+            </div>
+            <div>
+              <label>Dificuldade</label
+              ><select id="dificuldade">
+                <option>facil</option>
+                <option>medio</option>
+                <option>dificil</option>
+              </select>
+            </div>
+            <div>
+              <label>ID (opcional)</label
+              ><input id="id" placeholder="novo ou editar" />
+            </div>
+            <div>
+              <label>Correta (0-3)</label
+              ><input
+                id="correta"
+                type="text"
+                inputmode="numeric"
+                maxlength="1"
+                value="0"
+                oninput="
+                  this.value = this.value.replace(/[^0-3]/g, '').slice(0, 1)
+                "
+              />
+            </div>
+          </div>
+          <div style="margin-top: 10px">
+            <label>Pergunta</label
+            ><textarea id="pergunta" placeholder="Digite a pergunta"></textarea>
+          </div>
+          <div class="grid" style="margin-top: 10px">
+            <div><label>A</label><input id="a" /></div>
+            <div><label>B</label><input id="b" /></div>
+            <div><label>C</label><input id="c" /></div>
+            <div><label>D</label><input id="d" /></div>
+          </div>
+          <div style="margin-top: 10px">
+            <label>Explicação</label><textarea id="explicacao"></textarea>
+          </div>
+          <div class="top-actions">
+            <div class="row">
+              <button class="btn" onclick="salvar()">Salvar</button
+              ><button class="btn2" onclick="limpar()">Limpar</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 16px">
+          <div class="row" style="justify-content: space-between">
+            <h2
+              style="
+                margin: 0;
+                font-family: &quot;Bubblegum Sans&quot;, cursive;
+                color: #d97706;
+              "
+            >
+              Lista de perguntas
+            </h2>
+            <button class="btn2" onclick="carregar()">Atualizar</button>
+          </div>
+          <div id="lista" class="list"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const api = location.origin;
+      function enterAdmin() {
+        const v = document.getElementById("admin-pass").value.trim();
+        if (v === "adminfolclore") {
+          document.getElementById("login").style.display = "none";
+          document.getElementById("app").style.display = "block";
+          carregar();
+        } else alert("Senha incorreta");
+      }
+      async function carregar() {
+        const data = await fetch(api + "/api/admin/perguntas").then((r) =>
+          r.json(),
+        );
+        document.getElementById("lista").innerHTML = data
+          .map(
+            (q) =>
+              `<div class='item'><div class='row'><strong>${q.id}</strong><span class='small'>${q.tema} • ${q.dificuldade} • correta: ${q.correta}</span></div><div style='margin-top:8px'>${q.pergunta}</div><div class='small' style='margin-top:8px'>A) ${q.alternativas[0]}<br>B) ${q.alternativas[1]}<br>C) ${q.alternativas[2]}<br>D) ${q.alternativas[3]}</div><div class='row' style='margin-top:10px'><button class='btn' onclick='window.preencher(${JSON.stringify(q).replaceAll("'", "&apos;")})'>Editar</button><button class='btn3' onclick='remover("${q.id}")'>Excluir</button></div></div>`,
+          )
+          .join("");
+      }
+      window.preencher = function (q) {
+        id.value = q.id || "";
+        tema.value = q.tema;
+        dificuldade.value = q.dificuldade;
+        pergunta.value = q.pergunta;
+        a.value = q.alternativas[0];
+        b.value = q.alternativas[1];
+        c.value = q.alternativas[2];
+        d.value = q.alternativas[3];
+        correta.value = q.correta;
+        explicacao.value = q.explicacao || "";
+      };
+      async function salvar() {
+        const body = {
+          id: id.value || undefined,
+          tema: tema.value,
+          dificuldade: dificuldade.value,
+          pergunta: pergunta.value,
+          alternativas: [a.value, b.value, c.value, d.value],
+          correta: Number(correta.value),
+          explicacao: explicacao.value,
+        };
+        await fetch(api + "/api/admin/perguntas", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        limpar();
+        carregar();
+      }
+      async function remover(idp) {
+        await fetch(api + "/api/admin/perguntas/" + idp, { method: "DELETE" });
+        carregar();
+      }
+      function limpar() {
+        id.value = "";
+        pergunta.value = "";
+        a.value = "";
+        b.value = "";
+        c.value = "";
+        d.value = "";
+        explicacao.value = "";
+        correta.value = "0";
+      }
+    </script>
+  </body>
+</html>
